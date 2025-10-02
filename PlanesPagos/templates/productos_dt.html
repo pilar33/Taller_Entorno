@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Productos — DataTables + Ajax</title>
+
+  <!-- DataTables CSS (CDN oficial) -->
+  <link rel="stylesheet"
+        href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css" />
+
+  <!-- jQuery + DataTables JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    table.dataTable thead th { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>Listado de Productos</h1>
+  <p>Ejemplo mínimo: tabla alimentada por <em>Ajax</em> (JSON) desde Django.</p>
+
+  <table id="tablaProductos" class="display" style="width:100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+  </table>
+
+  <script>
+    $(function () {
+      $("#tablaProductos").DataTable({
+        ajax: "{% url 'api_productos' %}",                     // fuente de datos Ajax
+        columns: [                                              // mapeo de columnas
+          { data: "idproducto" },
+          { data: "nombre" },
+          { data: "descripcion" },
+          { data: "iEstado" }
+        ],
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50],
+        order: [[1, "asc"]],
+        language: {                                            // traducción
+          url: "https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json"
+        }
+      });
+    });
+  </script>
+</body>
+</html>

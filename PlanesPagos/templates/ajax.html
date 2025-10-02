@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo Ajax en Django</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #menu button { margin: 5px; padding: 8px 12px; }
+    #contenido { margin-top: 20px; padding: 15px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Demo Ajax en Django</h1>
+  
+  <div id="menu">
+    <button onclick="cargar('home')">Home</button>
+    <button onclick="cargar('productos')">Productos</button>
+    <button onclick="cargar('contacto')">Contacto</button>
+  </div>
+
+  <div id="contenido">
+    <p>Seleccioná una opción del menú...</p>
+  </div>
+
+  <script>
+    function cargar(opcion) {
+      $.ajax({
+        url: "/contenido/" + opcion + "/",
+        type: "GET",
+        success: function(response) {
+          console.log(response);
+          $("#contenido").html(response.html);
+        },
+        error: function() {
+          $("#contenido").html("<p>Error al cargar contenido.</p>");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
